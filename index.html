@@ -51,8 +51,8 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 <dialog id="pay">
   <div class="flex justify-between items-center"><h2 class="serif text-3xl">Unlock HD</h2><span class="glass !py-1 !px-3 !rounded-full font-bold">RM2.00</span></div>
   <p class="text-sm text-white/75 my-3">Scan with TNG eWallet. On one phone? Save the QR, then scan it from your gallery.</p>
-  <img id="qr" src="tng-qr.png" alt="Touch ’n Go payment QR for RM2" class="w-52 mx-auto rounded-xl bg-white">
-  <div id="noqr" hidden class="w-52 h-52 mx-auto rounded-xl border border-dashed border-white/40 grid place-items-center text-center text-sm p-4">QR image unavailable. Please try again later.</div>
+  <img id="qr" src="tng-qr.png" alt="Touch ’n Go payment QR for RM2" class="w-44 mx-auto rounded-xl bg-white">
+  <div id="noqr" hidden class="w-44 h-44 mx-auto rounded-xl border border-dashed border-white/40 grid place-items-center text-center text-sm p-4">QR image unavailable. Please try again later.</div>
   <a id="saveqr" class="btn alt my-3" href="tng-qr.png" download="tng-qr.png">Save QR Image</a>
   <label for="ref" class="text-sm font-semibold">6-digit Ref No. from your receipt</label>
   <input id="ref" type="text" inputmode="numeric" maxlength="6" autocomplete="off" class="my-2 tracking-[.4em] text-center">
@@ -161,22 +161,18 @@ function draw(){
  const glow=(x,y,rad,col)=>{const q=g.createRadialGradient(x,y,0,x,y,rad);q.addColorStop(0,col);q.addColorStop(1,col.slice(0,7)+'00');g.fillStyle=q;g.fillRect(0,0,W,H)};
  const roundRect=(x,y,w,h,q)=>{g.beginPath();g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.closePath()};
 
- // Base gradient
  const bg=g.createLinearGradient(0,0,W*.45,H);bg.addColorStop(0,a);bg.addColorStop(1,b);g.fillStyle=bg;g.fillRect(0,0,W,H);
 
- // User photo (blurred safely for iOS)
  if(S.img){
   const sm=document.createElement('canvas'),md=document.createElement('canvas');sm.width=45;sm.height=80;md.width=180;md.height=320;
   const s=sm.getContext('2d'),m=md.getContext('2d'),k=Math.max(45/S.img.width,80/S.img.height),w=S.img.width*k,h=S.img.height*k;
   s.drawImage(S.img,(45-w)/2,(80-h)/2,w,h);m.imageSmoothingQuality='high';m.drawImage(sm,0,0,180,320);g.imageSmoothingQuality='high';g.drawImage(md,0,0,W,H);
   g.globalAlpha=light?.62:aura?.28:.46;g.fillStyle=bg;g.fillRect(0,0,W,H);g.globalAlpha=1}
 
- // Moody aura orbs for ALL styles so it never looks flat
  glow(180,680,760,acc+(aura?'aa':light?'55':'66'));
  glow(940,1380,820,r.color+(aura?'88':light?'44':'55'));
  glow(540,1060,520,acc+'2a');
 
- // Subtle film grain texture
  g.save();g.globalAlpha=light?.035:.045;
  for(let i=0;i<9000;i++){const gx=Math.random()*W,gy=Math.random()*H;g.fillStyle=i%2?'#ffffff':'#000000';g.fillRect(gx,gy,2,2)}
  g.restore();
@@ -184,9 +180,7 @@ function draw(){
  if(S.style==='Minimal'){
   text('RARITY SCORE',540,860,26,{sans:1,track:8,c:light?'#231f1a99':'#ffffff99'});
   text(score,540,1070,220,{glow:light?0:45});
-  // Thin hairline divider
   g.strokeStyle=light?'#231f1a44':'#ffffff44';g.lineWidth=2;g.beginPath();g.moveTo(390,1135);g.lineTo(690,1135);g.stroke();
-  // Frosted pill badge for Name · Tier
   g.fillStyle=light?'#0000000e':'#ffffff14';g.strokeStyle=light?'#231f1a33':'#ffffff38';g.lineWidth=2;
   roundRect(230,1175,620,86,43);g.fill();g.stroke();
   text(`${S.name}  ·  ${r.tier}`,540,1232,36,{sans:1});
@@ -211,7 +205,6 @@ function draw(){
   text(`${r.tier}  ·  Top ${r.top}%`,540,1255,38,{sans:1});
  }
 
- // Lighter, cleaner watermark so users can actually see the design
  if(!S.unlocked){
   g.save();g.translate(540,960);g.rotate(-.58);g.globalAlpha=light?.13:.16;
   for(let y=-1000;y<=1000;y+=320)for(let x=-1200;x<=1200;x+=760)text('RARITY • PREVIEW',x+(y%640?380:0),y,40,{sans:1,w:520});
@@ -219,7 +212,8 @@ function draw(){
  }
  actions();
 }
-  
+
+function actions(){
  const a=$('#act');
  if(!S.unlocked){a.innerHTML='<button class="btn">Remove Watermark & Download HD (RM2)</button>';a.firstChild.onclick=()=>{$('#err').textContent='';$('#pay').showModal()};return}
  const url=$('#cv').toDataURL('image/png'),file=(S.name.replace(/[^\p{L}\p{N}]+/gu,'-')||'my')+'-rarity-lockscreen.png';
