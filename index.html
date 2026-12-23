@@ -7,237 +7,974 @@
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--acc:#cdd8ff}
-body{background:#08090c;color:#f3f4f8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.serif{font-family:'Instrument Serif',Georgia,serif;line-height:1.05}
-.orb{position:fixed;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none;z-index:-2;animation:drift 22s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(18vw,14vh) scale(1.15)}}
-#grain{position:fixed;inset:0;width:100%;height:100%;opacity:.07;pointer-events:none;z-index:-1}
-.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px;padding:22px}
-.btn,.opt{position:relative;overflow:hidden;width:100%;min-height:54px;border-radius:16px;font-weight:700;border:1px solid rgba(255,255,255,.18);padding:12px 16px;transition:transform .15s,background .2s}
-.btn{background:linear-gradient(#fff,#d5daea);color:#0b0d14;display:block;text-align:center}
-.btn.alt,.opt{background:rgba(255,255,255,.07);color:#fff}
-.btn::after{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.08));pointer-events:none}
-.btn.alt::after{opacity:.15}
-.btn:active,.opt:active{transform:scale(.97)}
-.btn:disabled{opacity:.4}
-.opt{text-align:left;font-weight:600}
-.opt.on{background:rgba(205,216,255,.22);border-color:var(--acc)}
-input[type=text],input[type=date]{width:100%;min-height:54px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);padding:0 16px;font-size:16px;color:#fff}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.phone{position:relative;width:236px;aspect-ratio:9/19;margin:0 auto;border-radius:42px;border:7px solid #1b1d24;background:#111;overflow:hidden;box-shadow:0 30px 60px -20px #000,0 0 0 1px #555;transition:transform .2s ease-out;transform-style:preserve-3d}
-.phone::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 35%);pointer-events:none}
-.phone canvas{width:100%;height:100%;object-fit:cover}
-.clock{position:absolute;top:7%;width:100%;text-align:center;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.4)}
-.sw{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
-.sw.on{border-color:#fff;box-shadow:0 0 0 3px #08090c,0 0 0 5px #fff}
-.odo{display:inline-flex;height:1em;overflow:hidden;line-height:1}
-.odo>span{display:flex;flex-direction:column;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
-.odo b{font-weight:400;height:1em}
-dialog{background:#12141b;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:24px;width:min(92vw,380px);padding:22px}
-dialog::backdrop{background:rgba(0,0,0,.75)}
-[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  :root { color-scheme: dark; --acc: #cdd8ff; }
+  body {
+    background: #07080b;
+    color: #f3f4f8;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; line-height: 1.04; }
+
+  /* Ambient animated aura orbs */
+  .orb {
+    position: fixed;
+    width: 72vmax;
+    height: 72vmax;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -2;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    to { transform: translate(16vw, 12vh) scale(1.14); }
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Subtle film grain overlay */
+  #grain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .065;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Glossy glassmorphism surface */
+  .glass {
+    background: rgba(255, 255, 255, .055);
+    border: 1px solid rgba(255, 255, 255, .14);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .12);
+  }
+
+  /* Glossy buttons & options */
+  .btn, .opt {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 54px;
+    border-radius: 16px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, .18);
+    padding: 12px 16px;
+    transition: transform .15s ease, background .2s ease, border-color .2s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn {
+    background: linear-gradient(180deg, #ffffff, #d7dced);
+    color: #0b0d14;
+    display: block;
+    text-align: center;
+    box-shadow: 0 10px 28px -10px rgba(205, 216, 255, .45);
+  }
+  .btn.alt, .opt {
+    background: rgba(255, 255, 255, .065);
+    color: #fff;
+    box-shadow: none;
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 54% 0;
+    background: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .06));
+    pointer-events: none;
+  }
+  .btn.alt::after { opacity: .14; }
+  .btn:active, .opt:active { transform: scale(.97); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .opt { text-align: left; font-weight: 600; }
+  .opt.on {
+    background: rgba(205, 216, 255, .2);
+    border-color: var(--acc);
+    box-shadow: 0 0 0 1px var(--acc) inset;
+  }
+
+  /* Inputs */
+  input[type=text], input[type=date] {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, .38);
+    border: 1px solid rgba(255, 255, 255, .2);
+    padding: 0 16px;
+    font-size: 16px;
+    color: #fff;
+  }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+  /* 3D phone mockup */
+  .phone {
+    position: relative;
+    width: 240px;
+    aspect-ratio: 9 / 19;
+    margin: 0 auto;
+    border-radius: 42px;
+    border: 7px solid #1b1d24;
+    background: #111;
+    overflow: hidden;
+    box-shadow: 0 34px 70px -20px #000, 0 0 0 1px rgba(255, 255, 255, .22);
+    transition: transform .18s ease-out;
+    transform-style: preserve-3d;
+  }
+  .phone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(118deg, rgba(255, 255, 255, .18), transparent 34%);
+    pointer-events: none;
+  }
+  .phone canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .clock {
+    position: absolute;
+    top: 7%;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .45);
+  }
+
+  /* Palette swatches */
+  .sw {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .25);
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .sw:active { transform: scale(.92); }
+  .sw.on {
+    border-color: #fff;
+    box-shadow: 0 0 0 3px #07080b, 0 0 0 5px #fff;
+  }
+
+  /* Odometer number roll-up */
+  .odo { display: inline-flex; height: 1em; overflow: hidden; line-height: 1; }
+  .odo > span { display: flex; flex-direction: column; transition: transform 1.25s cubic-bezier(.16, 1, .3, 1); }
+  .odo b { font-weight: 400; height: 1em; }
+
+  /* Compact payment modal so it fits on one screen without scrolling */
+  dialog {
+    background: #12141b;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 24px;
+    width: min(92vw, 360px);
+    padding: 18px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .85);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, .78); backdrop-filter: blur(6px); }
+
+  /* Sound toggle button */
+  #sfxBtn {
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + 12px);
+    right: 14px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    cursor: pointer;
+    transition: transform .15s ease, background .2s ease;
+  }
+  #sfxBtn:active { transform: scale(.92); }
+
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<div class="orb" style="top:-30vmax;left:-30vmax;background:radial-gradient(circle,#3b4cb855,transparent 65%)"></div>
-<div class="orb" style="bottom:-35vmax;right:-30vmax;background:radial-gradient(circle,#8a3fa844,transparent 65%);animation-delay:-8s"></div>
-<div class="orb" style="top:30vh;left:-10vw;background:radial-gradient(circle,#1c8a8a2e,transparent 65%);animation-delay:-15s"></div>
-<svg id="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
-<div class="fixed left-0 right-0 h-1 bg-white/10 z-10" style="top:env(safe-area-inset-top)"><div id="bar" class="h-full bg-white transition-all duration-500" style="width:0"></div></div>
-<main id="app" class="max-w-md mx-auto px-5 py-8"></main>
+  <!-- Ambient Aura Background -->
+  <div class="orb" style="top:-32vmax;left:-30vmax;background:radial-gradient(circle,#3b4cb855,transparent 65%)"></div>
+  <div class="orb" style="bottom:-35vmax;right:-30vmax;background:radial-gradient(circle,#8a3fa844,transparent 65%);animation-delay:-8s"></div>
+  <div class="orb" style="top:30vh;left:-10vw;background:radial-gradient(circle,#1c8a8a30,transparent 65%);animation-delay:-15s"></div>
+  <svg id="grain" aria-hidden="true">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3"/></filter>
+    <rect width="100%" height="100%" filter="url(#n)"/>
+  </svg>
 
-<dialog id="pay">
-  <div class="flex justify-between items-center"><h2 class="serif text-3xl">Unlock HD</h2><span class="glass !py-1 !px-3 !rounded-full font-bold">RM2.00</span></div>
-  <p class="text-sm text-white/75 my-3">Scan with TNG eWallet. On one phone? Save the QR, then scan it from your gallery.</p>
-  <img id="qr" src="tng-qr.png" alt="Touch ’n Go payment QR for RM2" class="w-44 mx-auto rounded-xl bg-white">
-  <div id="noqr" hidden class="w-44 h-44 mx-auto rounded-xl border border-dashed border-white/40 grid place-items-center text-center text-sm p-4">QR image unavailable. Please try again later.</div>
-  <a id="saveqr" class="btn alt my-3" href="tng-qr.png" download="tng-qr.png">Save QR Image</a>
-  <label for="ref" class="text-sm font-semibold">6-digit Ref No. from your receipt</label>
-  <input id="ref" type="text" inputmode="numeric" maxlength="6" autocomplete="off" class="my-2 tracking-[.4em] text-center">
-  <p id="err" role="alert" class="text-sm text-rose-300 min-h-[20px]"></p>
-  <button id="verify" class="btn">Unlock my wallpaper</button>
-  <p class="text-xs text-white/60 mt-2">Keep your TNG receipt in case you need help with your payment.</p>
-  <button id="close" class="w-full min-h-[44px] text-sm text-white/70">Close</button>
-</dialog>
-<div id="toast" role="status" class="fixed left-1/2 -translate-x-1/2 bottom-8 bg-white text-black text-sm font-bold rounded-full px-5 py-3 z-50" hidden></div>
+  <!-- Progress Bar -->
+  <div class="fixed left-0 right-0 h-1 bg-white/10 z-20" style="top:env(safe-area-inset-top)">
+    <div id="bar" class="h-full bg-white transition-all duration-500" style="width:0"></div>
+  </div>
+
+  <!-- Sound Toggle -->
+  <button id="sfxBtn" aria-label="Toggle sound" title="Sound on/off">
+    <svg id="sfxOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="sfxOff" hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- Main App Container -->
+  <main id="app" class="max-w-md mx-auto px-5 py-8"></main>
+
+  <!-- Compact RM2 Payment Modal -->
+  <dialog id="pay">
+    <div class="flex justify-between items-center mb-1.5">
+      <h2 class="serif text-3xl">Unlock HD</h2>
+      <span class="glass !py-1 !px-3 !rounded-full text-sm font-bold">RM2.00</span>
+    </div>
+    <p class="text-xs text-white/75 mb-2.5 leading-snug">Scan with TNG eWallet. On one phone? Save the QR, then scan it from your gallery.</p>
+    <img id="qr" src="tng-qr.png" alt="Touch ’n Go payment QR for RM2" class="w-40 mx-auto rounded-xl bg-white p-1">
+    <div id="noqr" hidden class="w-40 h-40 mx-auto rounded-xl border border-dashed border-white/40 grid place-items-center text-center text-xs p-3">QR image unavailable. Please try again later.</div>
+    <a id="saveqr" class="btn alt my-2.5 !min-h-[44px] !py-2 text-sm" href="tng-qr.png" download="tng-qr.png">Save QR Image</a>
+    <label for="ref" class="text-xs font-semibold block">6-digit Ref No. from your receipt</label>
+    <input id="ref" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" class="my-1.5 !min-h-[46px] tracking-[.4em] text-center">
+    <p id="err" role="alert" class="text-xs text-rose-300 min-h-[16px] mb-1"></p>
+    <button id="verify" class="btn !min-h-[48px]">Unlock my wallpaper</button>
+    <p class="text-[11px] text-white/55 mt-2 text-center">Keep your TNG receipt in case you need help with your payment.</p>
+    <button id="close" class="w-full min-h-[36px] text-xs text-white/65 mt-0.5 cursor-pointer">Close</button>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" class="fixed left-1/2 -translate-x-1/2 bottom-7 bg-white text-black text-sm font-bold rounded-full px-5 py-2.5 z-50 shadow-xl" hidden></div>
 
 <script>
-const $=s=>document.querySelector(s),app=$('#app');
-const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-const TRAITS=[
- {k:'hand',q:'Which hand do you write with?',o:[['Right',.89],['Left',.10],['Ambidextrous',.01]]},
- {k:'blood',q:'What’s your blood type?',o:[['O+',.38],['A+',.27],['B+',.21],['AB+',.05],['O-',.06],['A-',.02],['B-',.01],['AB-',.005],['Don’t know',1]]},
- {k:'eye',q:'What colour are your eyes?',o:[['Brown',.79],['Hazel/Amber',.10],['Blue',.08],['Green',.02],['Grey/Other',.01]]},
- {k:'height',q:'How tall are you?',o:[['<155cm',.12],['155–165cm',.30],['166–175cm',.35],['176–185cm',.18],['>185cm',.05]]}];
-const QUIRKS=[['Wiggle ears',.15],['Raise one eyebrow',.24],['Sneeze in sunlight',.25],['Left thumb on top when clasping hands',.5],['Vivid dreams',.3],['None',1]];
-const PAL={'Midnight Slate':['#1c2438','#070a12','#f2f5ff','#9fb4ff'],'Obsidian Dark':['#17171b','#030304','#ffffff','#c9c9d4'],'Warm Film':['#5a3526','#160d0b','#fff0df','#ffb27a'],'Minimalist Cream':['#f4eee2','#ddd3c1','#231f1a','#7c6a4f']};
-const TIERS=[[150,'Common','#aab4c4'],[1000,'Uncommon','#a9c5a0'],[5000,'Rare','#7ea6ff'],[30000,'Epic','#c49bff'],[Infinity,'Legendary','#f1c962']];
-const S={step:0,name:'',dob:'',pick:{},quirks:[],img:null,pal:'Midnight Slate',style:'Minimal',unlocked:false,res:null};
-const friend=(()=>{const p=new URLSearchParams(location.hash.slice(1)),x=+p.get('f');return x>=40&&x<=850000?{x,n:(p.get('n')||'Your friend').slice(0,20)}:null})();
-const fmt=n=>Math.round(n).toLocaleString('en-US');
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+
+/* ============================================================================
+   WEB AUDIO API SOUND ENGINE (Zero external audio files)
+   ============================================================================ */
+const SFX = (() => {
+  let ctx = null;
+  let muted = store.get('r_muted') === '1';
+
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  function tone(freq, dur, type = 'sine', vol = 0.08, delay = 0, slideTo = null) {
+    if (muted) return;
+    const c = ensure();
+    if (!c) return;
+    const now = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  function syncUI() {
+    $('#sfxOn').hidden = muted;
+    $('#sfxOff').hidden = !muted;
+  }
+  syncUI();
+
+  $('#sfxBtn').onclick = () => {
+    muted = !muted;
+    store.set('r_muted', muted ? '1' : '0');
+    syncUI();
+    if (!muted) tone(660, 0.12, 'sine', 0.07);
+  };
+
+  return {
+    tap() {
+      // Soft glassy button tap
+      tone(520, 0.08, 'triangle', 0.06, 0, 740);
+    },
+    chime() {
+      // Gentle crystalline chime for quirks / palettes
+      tone(784, 0.22, 'sine', 0.055, 0);
+      tone(1046.5, 0.28, 'sine', 0.035, 0.045);
+    },
+    loadShimmer() {
+      // Rising suspenseful shimmer across the 1.8s loader
+      const notes = [261.6, 329.6, 392.0, 493.9, 587.3, 784.0];
+      notes.forEach((f, i) => tone(f, 0.55, 'sine', 0.04, i * 0.22, f * 1.03));
+    },
+    tick() {
+      // Subtle mechanical odometer ticker
+      tone(980, 0.03, 'square', 0.018);
+    },
+    reveal() {
+      // Satisfying dreamy chord reveal
+      const chord = [261.63, 329.63, 392.0, 493.88, 587.33];
+      chord.forEach((f, i) => tone(f, 1.35, 'sine', 0.05, i * 0.07));
+    },
+    unlock() {
+      // Crisp celebratory payment-unlocked arpeggio
+      const arp = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      arp.forEach((f, i) => tone(f, 0.5, 'triangle', 0.065, i * 0.075));
+    },
+    error() {
+      // Subtle low double-bump on invalid Ref No.
+      tone(190, 0.14, 'sawtooth', 0.05, 0, 140);
+      tone(160, 0.18, 'sawtooth', 0.04, 0.14, 115);
+    }
+  };
+})();
+
+/* ============================================================================
+   APP DATA & STATE
+   ============================================================================ */
+const TRAITS = [
+  { k: 'hand', q: 'Which hand do you write with?', o: [['Right', .89], ['Left', .10], ['Ambidextrous', .01]] },
+  { k: 'blood', q: 'What’s your blood type?', o: [['O+', .38], ['A+', .27], ['B+', .21], ['AB+', .05], ['O-', .06], ['A-', .02], ['B-', .01], ['AB-', .005], ['Don’t know', 1]] },
+  { k: 'eye', q: 'What colour are your eyes?', o: [['Brown', .79], ['Hazel/Amber', .10], ['Blue', .08], ['Green', .02], ['Grey/Other', .01]] },
+  { k: 'height', q: 'How tall are you?', o: [['<155cm', .12], ['155–165cm', .30], ['166–175cm', .35], ['176–185cm', .18], ['>185cm', .05]] }
+];
+const QUIRKS = [
+  ['Wiggle ears', .15],
+  ['Raise one eyebrow', .24],
+  ['Sneeze in sunlight', .25],
+  ['Left thumb on top when clasping hands', .5],
+  ['Vivid dreams', .3],
+  ['None', 1]
+];
+const PAL = {
+  'Midnight Slate': ['#1c2438', '#070a12', '#f2f5ff', '#9fb4ff'],
+  'Obsidian Dark': ['#17171b', '#030304', '#ffffff', '#c9c9d4'],
+  'Warm Film': ['#5a3526', '#160d0b', '#fff0df', '#ffb27a'],
+  'Minimalist Cream': ['#f4eee2', '#ddd3c1', '#231f1a', '#7c6a4f']
+};
+const TIERS = [
+  [150, 'Common', '#aab4c4'],
+  [1000, 'Uncommon', '#a9c5a0'],
+  [5000, 'Rare', '#7ea6ff'],
+  [30000, 'Epic', '#c49bff'],
+  [Infinity, 'Legendary', '#f1c962']
+];
+
+const S = { step: 0, name: '', dob: '', pick: {}, quirks: [], img: null, pal: 'Midnight Slate', style: 'Minimal', unlocked: false, res: null };
+const friend = (() => {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const x = +p.get('f');
+  return x >= 40 && x <= 850000 ? { x, n: (p.get('n') || 'Your friend').slice(0, 20) } : null;
+})();
+const fmt = n => Math.round(n).toLocaleString('en-US');
 let timer;
-function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,2400)}
-async function copy(t){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('Copy failed. Please try again.')}toast('Copied to clipboard')}
-function tilt(el){el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*12}deg)`};el.onpointerleave=el.onpointercancel=el.onpointerup=()=>el.style.transform=''}
-function go(n){clearInterval(timer);S.step=n;scrollTo(0,0);$('#bar').style.width=Math.min(n/7,1)*100+'%';n===0?landing():n===1?basics():n<6?trait(n-2):n===6?quirks():photo()}
-function shell(title,body,sub=''){app.innerHTML=`<button id="back" class="min-h-[44px] text-sm text-white/70">← Back</button><section class="glass mt-2"><h1 class="serif text-4xl mb-2">${title}</h1><p class="text-white/70 text-sm mb-4">${sub}</p>${body}</section>`;$('#back').onclick=()=>go(S.step-1)}
 
-function landing(){
- app.innerHTML=`<div class="text-center"><h1 class="serif text-6xl mt-4">How rare are you, really?</h1>
- <p class="glass !rounded-full !py-2 !px-4 inline-block text-xs my-5">Free score · Your photo stays on your phone</p>
- <p id="fr" class="mb-4 font-semibold" hidden></p>
- <div class="mb-8" style="animation:drift2 6s ease-in-out infinite"><div class="phone" id="hero" style="background:linear-gradient(160deg,#34407a,#140d26 60%,#06070b)"><div class="clock"><div class="text-xs">Wednesday, 23 December</div><div class="text-6xl font-semibold">9:41</div></div><div class="absolute inset-x-0 top-1/2 text-center"><div id="sample" class="serif text-4xl">1 in 14,200</div><div class="text-xs text-white/70 mt-2">sample score</div></div></div></div>
- <button id="start" class="btn">Find My Rarity →</button><p class="text-xs text-white/50 mt-3">For fun. Estimates assume traits are independent.</p></div>`;
- if(friend){$('#fr').hidden=false;$('#fr').textContent=`${friend.n} is 1 in ${fmt(friend.x)}. Can you beat it?`}
- let i=0;const v=['1 in 14,200','1 in 890','1 in 108,450'];timer=setInterval(()=>$('#sample').textContent=v[++i%3],2200);
- tilt($('#hero'));$('#start').onclick=()=>go(1)}
-function basics(){
- shell('Start with you',`<label class="text-sm font-semibold" for="nm">First name</label><input id="nm" type="text" maxlength="20" autocomplete="given-name" class="mt-1 mb-4"><label class="text-sm font-semibold" for="dob">Birthdate</label><input id="dob" type="date" min="1900-01-01" class="mt-1 mb-2"><p id="day" class="text-sm min-h-[20px] mb-3"></p><button id="next" class="btn">Continue</button>`);
- const n=$('#nm'),d=$('#dob'),b=$('#next');d.max=new Date().toISOString().slice(0,10);n.value=S.name;d.value=S.dob;
- const chk=()=>{S.name=n.value.trim();S.dob=d.value;const ok=S.dob&&d.validity.valid;b.disabled=!(S.name&&ok);$('#day').textContent=ok?`You were born on a ${new Date(S.dob+'T12:00').toLocaleDateString('en-US',{weekday:'long'})} (1 in 7).`:''};
- n.oninput=d.oninput=chk;chk();b.onclick=()=>go(2)}
-function trait(i){const t=TRAITS[i];
- shell(t.q,`<div class="grid gap-2">${t.o.map((o,j)=>`<button class="opt ${S.pick[t.k]===j?'on':''}" data-j="${j}">${o[0]}</button>`).join('')}</div>`);
- let done=false;app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;S.pick[t.k]=+b.dataset.j;b.classList.add('on');setTimeout(()=>go(i+3),220)})}
-function quirks(){
- shell('Any quirks?',`<div class="grid gap-2">${QUIRKS.map((q,j)=>`<button class="opt" data-j="${j}">${q[0]}</button>`).join('')}</div><button id="next" class="btn mt-4">Continue</button>`,'Pick up to two.');
- const paint=()=>{app.querySelectorAll('.opt').forEach(b=>{const on=S.quirks.includes(+b.dataset.j);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#next').disabled=!S.quirks.length};
- app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,none=QUIRKS.length-1;let q=S.quirks;if(q.includes(j))q=q.filter(x=>x!==j);else if(j===none)q=[j];else{q=q.filter(x=>x!==none);if(q.length>1)return toast('Two quirks max. Tap one to remove it.');q=[...q,j]}S.quirks=q;paint()});
- paint();$('#next').onclick=()=>go(7)}
-const swatches=()=>`<div class="flex justify-around my-4">${Object.entries(PAL).map(([n,c])=>`<button class="sw ${S.pal===n?'on':''}" data-p="${n}" aria-label="${n}" title="${n}" style="background:linear-gradient(135deg,${c[0]} 50%,${c[3]})"></button>`).join('')}</div>`;
-function bindSw(cb){app.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{S.pal=b.dataset.p;app.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b));cb&&cb()})}
-function photo(){
- shell('Make it yours',`<p class="text-sm border border-white/20 rounded-2xl p-4 mb-4">Your photo is used solely to generate your 1080×1920 lock screen—blurred background + rarity score behind your clock. 100% private: processed locally on your device, never uploaded.</p><label class="btn alt cursor-pointer">Choose a photo<input id="file" type="file" accept="image/*" class="sr-only"></label><p id="fs" class="text-sm text-center my-2">${S.img?'Photo ready':''}</p><button id="skip" class="w-full min-h-[44px] underline text-sm">Skip photo & use aura gradient</button>${swatches()}<button id="go" class="btn">Reveal My Rarity</button>`);
- bindSw();$('#skip').onclick=()=>{S.img=null;$('#file').value='';$('#fs').textContent='Aura gradient selected'};
- $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{S.img=im;const s=$('#fs');if(s)s.textContent='Photo ready'};im.onerror=()=>toast('Couldn’t read that image. Try a JPG or PNG.');im.src=r.result};r.readAsDataURL(f)};
- $('#go').onclick=loader}
-
-function compute(){
- const day=new Date(S.dob+'T12:00').toLocaleDateString('en-US',{weekday:'long'});
- const list=[['Born on a '+day,1/7],...TRAITS.map(t=>{const o=t.o[S.pick[t.k]];return[(t.k==='hand'?o[0]+'-handed':t.k==='eye'?o[0]+' eyes':t.k==='blood'?'Blood '+o[0]:'Height '+o[0]),o[1]]}),...S.quirks.map(j=>QUIRKS[j])].filter(a=>a[1]<1);
- const x=Math.round(Math.min(850000,Math.max(40,1/list.reduce((p,a)=>p*a[1],1))));
- const tier=TIERS.find(t=>x<t[0]),sig=[S.name,S.dob,...Object.values(S.pick),...S.quirks].join('|');
- let h=0;for(const c of sig)h=(h*31+c.charCodeAt(0))>>>0;
- return{x,list,sig,tier:tier[1],color:tier[2],top:+(100/x).toPrecision(2),rare:list.reduce((a,b)=>b[1]<a[1]?b:a),id:`NO. ${String(h%10000).padStart(4,'0')}-GL-26`}}
-function loader(){
- clearInterval(timer);$('#bar').style.width='100%';const m=['Cross-referencing global traits…','Calculating percentile…','Styling your lock screen…'];
- app.innerHTML=`<div class="glass text-center mt-32" role="status"><p id="lm" class="serif text-3xl">${m[0]}</p></div>`;
- m.slice(1).forEach((t,i)=>setTimeout(()=>$('#lm').textContent=t,600*(i+1)));
- setTimeout(async()=>{S.res=compute();S.unlocked=store.get('r_sig')===S.res.sig;try{await Promise.all([document.fonts.load("100px 'Instrument Serif'"),document.fonts.load("600 30px 'Plus Jakarta Sans'")])}catch{}reveal()},1800)}
-function odometer(el,text){
- el.setAttribute('aria-label',text);el.innerHTML=[...text].map(c=>/\d/.test(c)?`<span class="odo" aria-hidden="true"><span>${[...'01234567890123456789'].map(d=>`<b>${d}</b>`).join('')}</span></span>`:`<span aria-hidden="true">${c===' '?'&nbsp;':c}</span>`).join('');
- const d=text.replace(/\D/g,'');setTimeout(()=>el.querySelectorAll('.odo>span').forEach((s,i)=>s.style.transform=`translateY(-${10+ +d[i]}em)`),60)}
-function curve(r){
- const y=t=>110-95*Math.exp(-((t-150)**2)/(2*48**2));let d='M0 '+y(0);for(let t=4;t<=300;t+=4)d+=` L${t} ${y(t)}`;
- const m=165+125*Math.log10(r.x/40)/Math.log10(850000/40);
- return`<svg viewBox="0 0 300 130" class="w-full my-3" role="img" aria-label="Bell curve showing your position"><path d="${d} L300 115 L0 115Z" fill="#ffffff12"/><path d="${d}" fill="none" stroke="#fff8" stroke-width="2"/><line x1="${m}" x2="${m}" y1="${y(m)}" y2="115" stroke="${r.color}"/><circle cx="${m}" cy="${y(m)}" r="11" fill="${r.color}" opacity=".3"/><circle cx="${m}" cy="${y(m)}" r="5" fill="${r.color}"/><text x="${m}" y="${y(m)-15}" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">YOU</text></svg>`}
-function reveal(){
- const r=S.res,people=p=>fmt(Math.max(1,p/r.x));document.documentElement.style.setProperty('--acc',r.color);
- app.innerHTML=`<section class="glass text-center"><p id="who" class="font-semibold"></p><div id="score" class="serif my-3 flex justify-center" style="font-size:clamp(3rem,15vw,4.6rem)"></div>
- <p class="inline-block rounded-full border px-4 py-1 font-bold" style="border-color:${r.color};color:${r.color}">${r.tier} · Top ${r.top}%</p>
- <p class="text-sm text-white/80 mt-3">At these odds, only about ${people(34e6)} people in Malaysia and ${people(335e6)} in the US would share your combination.</p><p id="cmp" class="font-bold mt-2"></p>${curve(r)}
- <p class="text-xs text-white/60">Rarest trait: ${r.rare[0]} · ${r.id}</p>
- <div class="text-left my-4 space-y-3">${r.list.map(a=>`<div><div class="flex justify-between gap-2 text-sm ${a===r.rare?'font-bold':''}" style="${a===r.rare?'color:'+r.color:''}"><span>${a[0]}${a===r.rare?' (rarest)':''}</span><span>${+(a[1]*100).toFixed(1)}%</span></div><div class="h-2 rounded bg-white/10"><div class="h-full rounded" style="width:${Math.max(2,a[1]*100)}%;background:${a===r.rare?r.color:'#ffffff66'}"></div></div></div>`).join('')}</div>
- <button id="cp" class="btn mb-2">Copy My Rarity Score</button><button id="vs" class="btn alt">Compare With a Friend</button></section>
- <section class="glass mt-5 text-center"><h2 class="serif text-4xl mb-4">Your lock screen</h2>
- <div class="phone" id="mock"><canvas id="cv" width="1080" height="1920"></canvas><div class="clock" style="color:${PAL[S.pal][2]}" id="ck"><div class="text-xs">Wednesday, 23 December</div><div class="text-6xl font-semibold">9:41</div></div></div>
- <div class="grid grid-cols-3 gap-2 mt-4">${['Minimal','Editorial','Aura'].map(s=>`<button class="opt !text-center st ${S.style===s?'on':''}">${s}</button>`).join('')}</div>${swatches()}
- <div id="act"></div></section><button id="again" class="w-full min-h-[48px] underline text-sm mt-4">Start over</button>`;
- $('#who').textContent=`${S.name}, you are`;odometer($('#score'),`1 in ${fmt(r.x)}`);
- if(friend)$('#cmp').textContent=r.x>friend.x?`You’re rarer than ${friend.n}.`:r.x<friend.x?`${friend.n} is rarer than you.`:`You and ${friend.n} are tied.`;
- $('#cp').onclick=()=>copy(`I'm 1 in ${fmt(r.x)} people globally (Top ${r.top}% — ${r.tier}). How rare are you? ${location.href.split('#')[0]}`);
- $('#vs').onclick=async()=>{const url=location.href.split('#')[0]+'#'+new URLSearchParams({f:r.x,n:S.name});if(navigator.share)try{return await navigator.share({text:`I'm 1 in ${fmt(r.x)}. Can you beat it?`,url})}catch(e){if(e.name==='AbortError')return}copy(url)};
- app.querySelectorAll('.st').forEach(b=>b.onclick=()=>{S.style=b.textContent;app.querySelectorAll('.st').forEach(x=>x.classList.toggle('on',x===b));draw()});
- bindSw(()=>{$('#ck').style.color=PAL[S.pal][2];draw()});
- $('#again').onclick=()=>{Object.assign(S,{pick:{},quirks:[],img:null,unlocked:false});history.replaceState(null,'',location.pathname);go(0)};
- tilt($('#mock'));draw()}
-
-function draw(){
- const c=$('#cv'),g=c.getContext('2d'),r=S.res,[a,b,ink,acc]=PAL[S.pal],W=1080,H=1920,score=`1 in ${fmt(r.x)}`,aura=S.style==='Aura';
- const light=S.pal==='Minimalist Cream';
- const text=(t,x,y,size,o={})=>{g.save();g.fillStyle=o.c||ink;g.textAlign='center';g.font=o.sans?`600 ${size}px 'Plus Jakarta Sans',sans-serif`:`${o.italic?'italic ':''}${size}px 'Instrument Serif',serif`;if(o.glow){g.shadowColor=acc;g.shadowBlur=o.glow}if(o.track)g.letterSpacing=o.track+'px';g.fillText(t,x,y,o.w||900);g.restore()};
- const glow=(x,y,rad,col)=>{const q=g.createRadialGradient(x,y,0,x,y,rad);q.addColorStop(0,col);q.addColorStop(1,col.slice(0,7)+'00');g.fillStyle=q;g.fillRect(0,0,W,H)};
- const roundRect=(x,y,w,h,q)=>{g.beginPath();g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.closePath()};
-
- const bg=g.createLinearGradient(0,0,W*.45,H);bg.addColorStop(0,a);bg.addColorStop(1,b);g.fillStyle=bg;g.fillRect(0,0,W,H);
-
- if(S.img){
-  const sm=document.createElement('canvas'),md=document.createElement('canvas');sm.width=45;sm.height=80;md.width=180;md.height=320;
-  const s=sm.getContext('2d'),m=md.getContext('2d'),k=Math.max(45/S.img.width,80/S.img.height),w=S.img.width*k,h=S.img.height*k;
-  s.drawImage(S.img,(45-w)/2,(80-h)/2,w,h);m.imageSmoothingQuality='high';m.drawImage(sm,0,0,180,320);g.imageSmoothingQuality='high';g.drawImage(md,0,0,W,H);
-  g.globalAlpha=light?.62:aura?.28:.46;g.fillStyle=bg;g.fillRect(0,0,W,H);g.globalAlpha=1}
-
- glow(180,680,760,acc+(aura?'aa':light?'55':'66'));
- glow(940,1380,820,r.color+(aura?'88':light?'44':'55'));
- glow(540,1060,520,acc+'2a');
-
- g.save();g.globalAlpha=light?.035:.045;
- for(let i=0;i<9000;i++){const gx=Math.random()*W,gy=Math.random()*H;g.fillStyle=i%2?'#ffffff':'#000000';g.fillRect(gx,gy,2,2)}
- g.restore();
-
- if(S.style==='Minimal'){
-  text('RARITY SCORE',540,860,26,{sans:1,track:8,c:light?'#231f1a99':'#ffffff99'});
-  text(score,540,1070,220,{glow:light?0:45});
-  g.strokeStyle=light?'#231f1a44':'#ffffff44';g.lineWidth=2;g.beginPath();g.moveTo(390,1135);g.lineTo(690,1135);g.stroke();
-  g.fillStyle=light?'#0000000e':'#ffffff14';g.strokeStyle=light?'#231f1a33':'#ffffff38';g.lineWidth=2;
-  roundRect(230,1175,620,86,43);g.fill();g.stroke();
-  text(`${S.name}  ·  ${r.tier}`,540,1232,36,{sans:1});
-  text(`Top ${r.top}%  ·  ${r.id}`,540,1790,28,{sans:1,c:light?'#231f1a99':'#ffffff88'});
- }
- else if(S.style==='Editorial'){
-  g.strokeStyle=ink;g.lineWidth=3;g.strokeRect(48,48,W-96,H-96);
-  g.strokeStyle=light?'#231f1a33':'#ffffff33';g.lineWidth=1.5;g.strokeRect(66,66,W-132,H-132);
-  text('Rarity',540,650,124,{italic:1});
-  text(score,540,1040,205,{w:860,glow:light?0:28});
-  text(`${S.name}, ${r.tier}`,540,1145,58,{italic:1});
-  text(`Rarest trait: ${r.rare[0]}`,540,1235,32,{sans:1});
-  let x=90;g.fillStyle=ink;for(const ch of r.id+r.id){const n=ch.charCodeAt(0);g.fillRect(x,1710,2+n%5,90);x+=8+n%7}
-  text(r.id,270,1840,26,{sans:1,w:400});
-  g.save();g.translate(1000,1640);g.rotate(-Math.PI/2);text(new Date().toLocaleDateString('en-GB').replace(/\//g,' . '),120,0,28,{sans:1});g.restore();
- }
- else{
-  g.fillStyle=light?'#ffffff99':'#ffffff1a';g.strokeStyle=light?'#231f1a44':'#ffffff66';g.lineWidth=3;
-  roundRect(96,830,888,500,72);g.fill();g.stroke();
-  text(S.name.toUpperCase(),540,940,34,{sans:1,track:6,c:light?'#231f1abb':'#ffffffbb'});
-  text(score,540,1145,195,{glow:light?0:55,w:800});
-  text(`${r.tier}  ·  Top ${r.top}%`,540,1255,38,{sans:1});
- }
-
- if(!S.unlocked){
-  g.save();g.translate(540,960);g.rotate(-.58);g.globalAlpha=light?.13:.16;
-  for(let y=-1000;y<=1000;y+=320)for(let x=-1200;x<=1200;x+=760)text('RARITY • PREVIEW',x+(y%640?380:0),y,40,{sans:1,w:520});
-  g.restore();
- }
- actions();
+function toast(t) {
+  const e = $('#toast');
+  e.textContent = t;
+  e.hidden = false;
+  clearTimeout(e.t);
+  e.t = setTimeout(() => e.hidden = true, 2400);
 }
 
-function actions(){
- const a=$('#act');
- if(!S.unlocked){a.innerHTML='<button class="btn">Remove Watermark & Download HD (RM2)</button>';a.firstChild.onclick=()=>{$('#err').textContent='';$('#pay').showModal()};return}
- const url=$('#cv').toDataURL('image/png'),file=(S.name.replace(/[^\p{L}\p{N}]+/gu,'-')||'my')+'-rarity-lockscreen.png';
- a.innerHTML=`<a class="btn mb-3">Download HD PNG</a><img alt="Your HD lock screen" class="rounded-2xl w-2/3 mx-auto"><p class="text-sm italic mt-2">In-app browser? Long-press image to save to Photos.</p>`;
- const l=a.querySelector('a');l.href=url;l.download=file;a.querySelector('img').src=url}
+async function copy(t) {
+  try {
+    await navigator.clipboard.writeText(t);
+  } catch {
+    const a = document.createElement('textarea');
+    a.value = t;
+    document.body.append(a);
+    a.select();
+    const ok = document.execCommand('copy');
+    a.remove();
+    if (!ok) return toast('Copy failed. Please try again.');
+  }
+  SFX.chime();
+  toast('Copied to clipboard');
+}
 
-const qr=$('#qr'),noQr=()=>{qr.hidden=true;$('#saveqr').hidden=true;$('#noqr').hidden=false;$('#verify').disabled=true};
-qr.onerror=noQr;if(qr.complete&&!qr.naturalWidth)noQr();
-let busy=false;
-$('#close').onclick=()=>$('#pay').close();
-$('#pay').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
-$('#ref').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'');
-function refError(v){
- if(!/^\d{6}$/.test(v))return'Enter exactly 6 digits.';
- const steps=[...v].slice(1).map((d,i)=>(d-v[i]+10)%10);
- if([0,1,9].some(n=>steps.every(s=>s===n)))return'That doesn’t look like a real Ref No. Check your receipt.';
- if(JSON.parse(store.get('r_used')||'[]').includes(v))return'This Ref No. has already been used on this device.';
- return''}
-$('#verify').onclick=()=>{
- if(busy)return;const v=$('#ref').value,err=$('#err'),b=$('#verify'),msg=refError(v);err.textContent=msg;if(msg)return;
- busy=true;b.disabled=true;$('#close').disabled=true;b.textContent='Checking reference…';
- setTimeout(()=>b.textContent='Checking format…',850);setTimeout(()=>b.textContent='Confirmed — unlocking HD…',1700);
- setTimeout(()=>{store.set('r_used',JSON.stringify([...JSON.parse(store.get('r_used')||'[]'),v]));store.set('r_sig',S.res.sig);S.unlocked=true;busy=false;b.disabled=false;$('#close').disabled=false;b.textContent='Unlock my wallpaper';$('#ref').value='';$('#pay').close();draw()},2500)};
-document.head.insertAdjacentHTML('beforeend','<style>@keyframes drift2{50%{transform:translateY(-10px)}}</style>');
+function tilt(el) {
+  el.onpointermove = e => {
+    const r = el.getBoundingClientRect();
+    el.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - .5) * 16}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 12}deg)`;
+  };
+  el.onpointerleave = el.onpointercancel = el.onpointerup = () => el.style.transform = '';
+}
+
+function go(n) {
+  clearInterval(timer);
+  S.step = n;
+  scrollTo(0, 0);
+  $('#bar').style.width = Math.min(n / 7, 1) * 100 + '%';
+  n === 0 ? landing() : n === 1 ? basics() : n < 6 ? trait(n - 2) : n === 6 ? quirks() : photo();
+}
+
+function shell(title, body, sub = '') {
+  app.innerHTML = `<button id="back" class="min-h-[44px] text-sm text-white/70 cursor-pointer">← Back</button><section class="glass mt-2"><h1 class="serif text-4xl mb-2">${title}</h1><p class="text-white/70 text-sm mb-4">${sub}</p>${body}</section>`;
+  $('#back').onclick = () => { SFX.tap(); go(S.step - 1); };
+}
+
+/* ============================================================================
+   SCREENS
+   ============================================================================ */
+function landing() {
+  app.innerHTML = `
+    <div class="text-center">
+      <h1 class="serif text-6xl mt-6">How rare are you, really?</h1>
+      <p class="glass !rounded-full !py-2 !px-4 inline-block text-xs my-5">Free score · Your photo stays on your phone</p>
+      <p id="fr" class="mb-4 font-semibold text-indigo-200" hidden></p>
+      <div class="mb-8" style="animation:floaty 6s ease-in-out infinite">
+        <div class="phone" id="hero" style="background:linear-gradient(160deg,#34407a,#140d26 60%,#06070b)">
+          <div class="clock">
+            <div class="text-xs opacity-90">Thursday, 24 December</div>
+            <div class="text-6xl font-semibold">9:41</div>
+          </div>
+          <div class="absolute inset-x-0 top-1/2 text-center px-3">
+            <div id="sample" class="serif text-4xl drop-shadow-[0_0_20px_rgba(159,180,255,.55)]">1 in 14,200</div>
+            <div class="text-[11px] uppercase tracking-[.22em] text-white/65 mt-2">sample score</div>
+          </div>
+        </div>
+      </div>
+      <button id="start" class="btn">Find My Rarity →</button>
+      <p class="text-xs text-white/50 mt-3">For fun. Estimates assume traits are independent.</p>
+    </div>`;
+  if (friend) {
+    $('#fr').hidden = false;
+    $('#fr').textContent = `${friend.n} is 1 in ${fmt(friend.x)}. Can you beat it?`;
+  }
+  let i = 0;
+  const v = ['1 in 14,200', '1 in 890', '1 in 108,450'];
+  timer = setInterval(() => {
+    const el = $('#sample');
+    if (el) el.textContent = v[++i % 3];
+  }, 2200);
+  tilt($('#hero'));
+  $('#start').onclick = () => { SFX.tap(); go(1); };
+}
+
+function basics() {
+  shell('Start with you', `
+    <label class="text-sm font-semibold" for="nm">First name</label>
+    <input id="nm" type="text" maxlength="20" autocomplete="given-name" placeholder="e.g. Anita" class="mt-1 mb-4">
+    <label class="text-sm font-semibold" for="dob">Birthdate</label>
+    <input id="dob" type="date" min="1900-01-01" class="mt-1 mb-2">
+    <p id="day" class="text-sm min-h-[20px] mb-3 text-indigo-200"></p>
+    <button id="next" class="btn">Continue</button>
+  `);
+  const n = $('#nm'), d = $('#dob'), b = $('#next');
+  d.max = new Date().toISOString().slice(0, 10);
+  n.value = S.name;
+  d.value = S.dob;
+  const chk = () => {
+    S.name = n.value.trim();
+    S.dob = d.value;
+    const ok = S.dob && d.validity.valid;
+    b.disabled = !(S.name && ok);
+    $('#day').textContent = ok ? `You were born on a ${new Date(S.dob + 'T12:00').toLocaleDateString('en-US', { weekday: 'long' })} (1 in 7).` : '';
+  };
+  n.oninput = d.oninput = chk;
+  chk();
+  b.onclick = () => { SFX.tap(); go(2); };
+}
+
+function trait(i) {
+  const t = TRAITS[i];
+  shell(t.q, `<div class="grid gap-2">${t.o.map((o, j) => `<button class="opt ${S.pick[t.k] === j ? 'on' : ''}" data-j="${j}">${o[0]}</button>`).join('')}</div>`);
+  let done = false;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (done) return;
+    done = true;
+    SFX.tap();
+    S.pick[t.k] = +b.dataset.j;
+    b.classList.add('on');
+    setTimeout(() => go(i + 3), 220);
+  });
+}
+
+function quirks() {
+  shell('Any quirks?', `
+    <div class="grid gap-2">${QUIRKS.map((q, j) => `<button class="opt" data-j="${j}">${q[0]}</button>`).join('')}</div>
+    <button id="next" class="btn mt-4">Continue</button>
+  `, 'Pick up to two.');
+  const paint = () => {
+    app.querySelectorAll('.opt').forEach(b => {
+      const on = S.quirks.includes(+b.dataset.j);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    $('#next').disabled = !S.quirks.length;
+  };
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const j = +b.dataset.j, none = QUIRKS.length - 1;
+    let q = S.quirks;
+    if (q.includes(j)) {
+      q = q.filter(x => x !== j);
+      SFX.tap();
+    } else if (j === none) {
+      q = [j];
+      SFX.chime();
+    } else {
+      q = q.filter(x => x !== none);
+      if (q.length > 1) { SFX.error(); return toast('Two quirks max. Tap one to remove it.'); }
+      q = [...q, j];
+      SFX.chime();
+    }
+    S.quirks = q;
+    paint();
+  });
+  paint();
+  $('#next').onclick = () => { SFX.tap(); go(7); };
+}
+
+const swatches = () => `<div class="flex justify-around my-4">${Object.entries(PAL).map(([n, c]) => `<button class="sw ${S.pal === n ? 'on' : ''}" data-p="${n}" aria-label="${n}" title="${n}" style="background:linear-gradient(135deg,${c[0]} 50%,${c[3]})"></button>`).join('')}</div>`;
+function bindSw(cb) {
+  app.querySelectorAll('.sw').forEach(b => b.onclick = () => {
+    SFX.chime();
+    S.pal = b.dataset.p;
+    app.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b));
+    cb && cb();
+  });
+}
+
+function photo() {
+  shell('Make it yours', `
+    <p class="text-sm border border-white/20 rounded-2xl p-4 mb-4 text-white/85">Your photo is used solely to generate your 1080×1920 lock screen—blurred background + rarity score behind your clock. 100% private: processed locally on your device, never uploaded.</p>
+    <label class="btn alt cursor-pointer">Choose a photo<input id="file" type="file" accept="image/*" class="sr-only"></label>
+    <p id="fs" class="text-sm text-center my-2 text-indigo-200">${S.img ? 'Photo ready ✓' : ''}</p>
+    <button id="skip" class="w-full min-h-[44px] underline text-sm text-white/75 cursor-pointer">Skip photo &amp; use aura gradient</button>
+    ${swatches()}
+    <button id="go" class="btn">Reveal My Rarity</button>
+  `);
+  bindSw();
+  $('#skip').onclick = () => {
+    SFX.tap();
+    S.img = null;
+    $('#file').value = '';
+    $('#fs').textContent = 'Aura gradient selected';
+  };
+  $('#file').onchange = e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        S.img = im;
+        SFX.chime();
+        const s = $('#fs');
+        if (s) s.textContent = 'Photo ready ✓';
+      };
+      im.onerror = () => { SFX.error(); toast('Couldn’t read that image. Try a JPG or PNG.'); };
+      im.src = r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  $('#go').onclick = loader;
+}
+
+/* ============================================================================
+   SCORING & REVEAL
+   ============================================================================ */
+function compute() {
+  const day = new Date(S.dob + 'T12:00').toLocaleDateString('en-US', { weekday: 'long' });
+  const list = [
+    ['Born on a ' + day, 1 / 7],
+    ...TRAITS.map(t => {
+      const o = t.o[S.pick[t.k]];
+      return [(t.k === 'hand' ? o[0] + '-handed' : t.k === 'eye' ? o[0] + ' eyes' : t.k === 'blood' ? 'Blood ' + o[0] : 'Height ' + o[0]), o[1]];
+    }),
+    ...S.quirks.map(j => QUIRKS[j])
+  ].filter(a => a[1] < 1);
+  const x = Math.round(Math.min(850000, Math.max(40, 1 / list.reduce((p, a) => p * a[1], 1))));
+  const tier = TIERS.find(t => x < t[0]);
+  const sig = [S.name, S.dob, ...Object.values(S.pick), ...S.quirks].join('|');
+  let h = 0;
+  for (const c of sig) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return {
+    x, list, sig,
+    tier: tier[1], color: tier[2],
+    top: +(100 / x).toPrecision(2),
+    rare: list.reduce((a, b) => b[1] < a[1] ? b : a),
+    id: `NO. ${String(h % 10000).padStart(4, '0')}-GL-26`
+  };
+}
+
+function loader() {
+  clearInterval(timer);
+  SFX.loadShimmer();
+  $('#bar').style.width = '100%';
+  const m = ['Cross-referencing global traits…', 'Calculating percentile…', 'Styling your lock screen…'];
+  app.innerHTML = `<div class="glass text-center mt-32" role="status"><p id="lm" class="serif text-3xl">${m[0]}</p></div>`;
+  m.slice(1).forEach((t, i) => setTimeout(() => { const el = $('#lm'); if (el) el.textContent = t; }, 600 * (i + 1)));
+  setTimeout(async () => {
+    S.res = compute();
+    S.unlocked = store.get('r_sig') === S.res.sig;
+    try {
+      await Promise.all([
+        document.fonts.load("100px 'Instrument Serif'"),
+        document.fonts.load("600 30px 'Plus Jakarta Sans'")
+      ]);
+    } catch {}
+    reveal();
+  }, 1800);
+}
+
+function odometer(el, text) {
+  el.setAttribute('aria-label', text);
+  el.innerHTML = [...text].map(c =>
+    /\d/.test(c)
+      ? `<span class="odo" aria-hidden="true"><span>${[...'01234567890123456789'].map(d => `<b>${d}</b>`).join('')}</span></span>`
+      : `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`
+  ).join('');
+  const d = text.replace(/\D/g, '');
+  setTimeout(() => {
+    el.querySelectorAll('.odo > span').forEach((s, i) => {
+      s.style.transform = `translateY(-${10 + +d[i]}em)`;
+      setTimeout(() => SFX.tick(), i * 110);
+    });
+    setTimeout(() => SFX.reveal(), 650);
+  }, 60);
+}
+
+function curve(r) {
+  const y = t => 110 - 95 * Math.exp(-((t - 150) ** 2) / (2 * 48 ** 2));
+  let d = 'M0 ' + y(0);
+  for (let t = 4; t <= 300; t += 4) d += ` L${t} ${y(t)}`;
+  const m = 165 + 125 * Math.log10(r.x / 40) / Math.log10(850000 / 40);
+  return `<svg viewBox="0 0 300 130" class="w-full my-3" role="img" aria-label="Bell curve showing your position">
+    <path d="${d} L300 115 L0 115Z" fill="#ffffff12"/>
+    <path d="${d}" fill="none" stroke="#fff8" stroke-width="2"/>
+    <line x1="${m}" x2="${m}" y1="${y(m)}" y2="115" stroke="${r.color}"/>
+    <circle cx="${m}" cy="${y(m)}" r="11" fill="${r.color}" opacity=".3"/>
+    <circle cx="${m}" cy="${y(m)}" r="5" fill="${r.color}"/>
+    <text x="${m}" y="${y(m) - 15}" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">YOU</text>
+  </svg>`;
+}
+
+function reveal() {
+  const r = S.res;
+  const people = p => fmt(Math.max(1, p / r.x));
+  document.documentElement.style.setProperty('--acc', r.color);
+
+  app.innerHTML = `
+    <section class="glass text-center">
+      <p id="who" class="font-semibold text-white/85"></p>
+      <div id="score" class="serif my-3 flex justify-center" style="font-size:clamp(3rem,15vw,4.6rem)"></div>
+      <p class="inline-block rounded-full border px-4 py-1 font-bold text-sm" style="border-color:${r.color};color:${r.color}">${r.tier} · Top ${r.top}%</p>
+      <p class="text-sm text-white/80 mt-3">At these odds, only about ${people(34e6)} people in Malaysia and ${people(335e6)} in the US would share your combination.</p>
+      <p id="cmp" class="font-bold mt-2"></p>
+      ${curve(r)}
+      <p class="text-xs text-white/60">Rarest trait: ${r.rare[0]} · ${r.id}</p>
+      <div class="text-left my-4 space-y-3">
+        ${r.list.map(a => `
+          <div>
+            <div class="flex justify-between gap-2 text-sm ${a === r.rare ? 'font-bold' : ''}" style="${a === r.rare ? 'color:' + r.color : ''}">
+              <span>${a[0]}${a === r.rare ? ' (rarest)' : ''}</span>
+              <span>${+(a[1] * 100).toFixed(1)}%</span>
+            </div>
+            <div class="h-2 rounded bg-white/10">
+              <div class="h-full rounded" style="width:${Math.max(2, a[1] * 100)}%;background:${a === r.rare ? r.color : '#ffffff66'}"></div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <button id="cp" class="btn mb-2">Copy My Rarity Score</button>
+      <button id="vs" class="btn alt">Compare With a Friend</button>
+    </section>
+
+    <section class="glass mt-5 text-center">
+      <h2 class="serif text-4xl mb-4">Your lock screen</h2>
+      <div class="phone" id="mock">
+        <canvas id="cv" width="1080" height="1920"></canvas>
+        <div class="clock" style="color:${PAL[S.pal][2]}" id="ck">
+          <div class="text-xs">Thursday, 24 December</div>
+          <div class="text-6xl font-semibold">9:41</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 mt-4">
+        ${['Minimal', 'Editorial', 'Aura'].map(s => `<button class="opt !text-center st ${S.style === s ? 'on' : ''}">${s}</button>`).join('')}
+      </div>
+      ${swatches()}
+      <div id="act"></div>
+    </section>
+    <button id="again" class="w-full min-h-[48px] underline text-sm mt-4 text-white/70 cursor-pointer">Start over</button>`;
+
+  $('#who').textContent = `${S.name}, you are`;
+  odometer($('#score'), `1 in ${fmt(r.x)}`);
+  if (friend) {
+    $('#cmp').textContent = r.x > friend.x ? `You’re rarer than ${friend.n}.` : r.x < friend.x ? `${friend.n} is rarer than you.` : `You and ${friend.n} are tied.`;
+  }
+  $('#cp').onclick = () => copy(`I'm 1 in ${fmt(r.x)} people globally (Top ${r.top}% — ${r.tier}). How rare are you? ${location.href.split('#')[0]}`);
+  $('#vs').onclick = async () => {
+    SFX.tap();
+    const url = location.href.split('#')[0] + '#' + new URLSearchParams({ f: r.x, n: S.name });
+    if (navigator.share) {
+      try { return await navigator.share({ text: `I'm 1 in ${fmt(r.x)}. Can you beat it?`, url }); }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    copy(url);
+  };
+  app.querySelectorAll('.st').forEach(b => b.onclick = () => {
+    SFX.tap();
+    S.style = b.textContent;
+    app.querySelectorAll('.st').forEach(x => x.classList.toggle('on', x === b));
+    draw();
+  });
+  bindSw(() => { $('#ck').style.color = PAL[S.pal][2]; draw(); });
+  $('#again').onclick = () => {
+    SFX.tap();
+    Object.assign(S, { pick: {}, quirks: [], img: null, unlocked: false });
+    history.replaceState(null, '', location.pathname);
+    go(0);
+  };
+  tilt($('#mock'));
+  draw();
+}
+
+/* ============================================================================
+   UPGRADED 1080x1920 WALLPAPER CANVAS GENERATOR
+   ============================================================================ */
+function draw() {
+  const c = $('#cv');
+  const g = c.getContext('2d');
+  const r = S.res;
+  const [a, b, ink, acc] = PAL[S.pal];
+  const W = 1080, H = 1920;
+  const score = `1 in ${fmt(r.x)}`;
+  const aura = S.style === 'Aura';
+  const light = S.pal === 'Minimalist Cream';
+
+  const text = (t, x, y, size, o = {}) => {
+    g.save();
+    g.fillStyle = o.c || ink;
+    g.textAlign = 'center';
+    g.font = o.sans
+      ? `600 ${size}px 'Plus Jakarta Sans',sans-serif`
+      : `${o.italic ? 'italic ' : ''}${size}px 'Instrument Serif',serif`;
+    if (o.glow) { g.shadowColor = acc; g.shadowBlur = o.glow; }
+    if (o.track) g.letterSpacing = o.track + 'px';
+    g.fillText(t, x, y, o.w || 900);
+    g.restore();
+  };
+
+  const glow = (x, y, rad, col) => {
+    const q = g.createRadialGradient(x, y, 0, x, y, rad);
+    q.addColorStop(0, col);
+    q.addColorStop(1, col.slice(0, 7) + '00');
+    g.fillStyle = q;
+    g.fillRect(0, 0, W, H);
+  };
+
+  const roundRect = (x, y, w, h, q) => {
+    g.beginPath();
+    g.moveTo(x + q, y);
+    g.arcTo(x + w, y, x + w, y + h, q);
+    g.arcTo(x + w, y + h, x, y + h, q);
+    g.arcTo(x, y + h, x, y, q);
+    g.arcTo(x, y, x + w, y, q);
+    g.closePath();
+  };
+
+  // Base gradient
+  const bg = g.createLinearGradient(0, 0, W * .45, H);
+  bg.addColorStop(0, a);
+  bg.addColorStop(1, b);
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+
+  // User photo (downscale/upscale blur safe for iOS)
+  if (S.img) {
+    const sm = document.createElement('canvas');
+    const md = document.createElement('canvas');
+    sm.width = 45; sm.height = 80;
+    md.width = 180; md.height = 320;
+    const s = sm.getContext('2d'), m = md.getContext('2d');
+    const k = Math.max(45 / S.img.width, 80 / S.img.height);
+    const w = S.img.width * k, h = S.img.height * k;
+    s.drawImage(S.img, (45 - w) / 2, (80 - h) / 2, w, h);
+    m.imageSmoothingQuality = 'high';
+    m.drawImage(sm, 0, 0, 180, 320);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(md, 0, 0, W, H);
+    g.globalAlpha = light ? .62 : aura ? .28 : .46;
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+    g.globalAlpha = 1;
+  }
+
+  // Rich moody aura orbs behind ALL 3 styles
+  glow(180, 680, 760, acc + (aura ? 'aa' : light ? '55' : '66'));
+  glow(940, 1380, 820, r.color + (aura ? '88' : light ? '44' : '55'));
+  glow(540, 1060, 520, acc + '2a');
+
+  // Subtle film grain texture
+  g.save();
+  g.globalAlpha = light ? .035 : .045;
+  for (let i = 0; i < 8500; i++) {
+    const gx = Math.random() * W, gy = Math.random() * H;
+    g.fillStyle = i % 2 ? '#ffffff' : '#000000';
+    g.fillRect(gx, gy, 2, 2);
+  }
+  g.restore();
+
+  if (S.style === 'Minimal') {
+    text('RARITY SCORE', 540, 860, 26, { sans: 1, track: 8, c: light ? '#231f1a99' : '#ffffff99' });
+    text(score, 540, 1070, 220, { glow: light ? 0 : 45 });
+    g.strokeStyle = light ? '#231f1a44' : '#ffffff44';
+    g.lineWidth = 2;
+    g.beginPath(); g.moveTo(390, 1135); g.lineTo(690, 1135); g.stroke();
+    g.fillStyle = light ? '#0000000e' : '#ffffff14';
+    g.strokeStyle = light ? '#231f1a33' : '#ffffff38';
+    g.lineWidth = 2;
+    roundRect(230, 1175, 620, 86, 43); g.fill(); g.stroke();
+    text(`${S.name}  ·  ${r.tier}`, 540, 1232, 36, { sans: 1 });
+    text(`Top ${r.top}%  ·  ${r.id}`, 540, 1790, 28, { sans: 1, c: light ? '#231f1a99' : '#ffffff88' });
+  } else if (S.style === 'Editorial') {
+    g.strokeStyle = ink; g.lineWidth = 3; g.strokeRect(48, 48, W - 96, H - 96);
+    g.strokeStyle = light ? '#231f1a33' : '#ffffff33'; g.lineWidth = 1.5; g.strokeRect(66, 66, W - 132, H - 132);
+    text('Rarity', 540, 650, 124, { italic: 1 });
+    text(score, 540, 1040, 205, { w: 860, glow: light ? 0 : 28 });
+    text(`${S.name}, ${r.tier}`, 540, 1145, 58, { italic: 1 });
+    text(`Rarest trait: ${r.rare[0]}`, 540, 1235, 32, { sans: 1 });
+    let x = 90;
+    g.fillStyle = ink;
+    for (const ch of r.id + r.id) {
+      const n = ch.charCodeAt(0);
+      g.fillRect(x, 1710, 2 + n % 5, 90);
+      x += 8 + n % 7;
+    }
+    text(r.id, 270, 1840, 26, { sans: 1, w: 400 });
+    g.save();
+    g.translate(1000, 1640);
+    g.rotate(-Math.PI / 2);
+    text(new Date().toLocaleDateString('en-GB').replace(/\//g, ' . '), 120, 0, 28, { sans: 1 });
+    g.restore();
+  } else {
+    g.fillStyle = light ? '#ffffff99' : '#ffffff1a';
+    g.strokeStyle = light ? '#231f1a44' : '#ffffff66';
+    g.lineWidth = 3;
+    roundRect(96, 830, 888, 500, 72); g.fill(); g.stroke();
+    text(S.name.toUpperCase(), 540, 940, 34, { sans: 1, track: 6, c: light ? '#231f1abb' : '#ffffffbb' });
+    text(score, 540, 1145, 195, { glow: light ? 0 : 55, w: 800 });
+    text(`${r.tier}  ·  Top ${r.top}%`, 540, 1255, 38, { sans: 1 });
+  }
+
+  // Subtle diagonal preview watermark when locked
+  if (!S.unlocked) {
+    g.save();
+    g.translate(540, 960);
+    g.rotate(-.58);
+    g.globalAlpha = light ? .13 : .16;
+    for (let y = -1000; y <= 1000; y += 320) {
+      for (let x = -1200; x <= 1200; x += 760) {
+        text('RARITY • PREVIEW', x + (y % 640 ? 380 : 0), y, 40, { sans: 1, w: 520 });
+      }
+    }
+    g.restore();
+  }
+
+  actions();
+}
+
+function actions() {
+  const a = $('#act');
+  if (!S.unlocked) {
+    a.innerHTML = '<button class="btn">Remove Watermark &amp; Download HD (RM2)</button>';
+    a.firstChild.onclick = () => {
+      SFX.tap();
+      $('#err').textContent = '';
+      $('#pay').showModal();
+    };
+    return;
+  }
+  const url = $('#cv').toDataURL('image/png');
+  const file = (S.name.replace(/[^\p{L}\p{N}]+/gu, '-') || 'my') + '-rarity-lockscreen.png';
+  a.innerHTML = `<a class="btn mb-3">Download HD PNG</a><img alt="Your HD lock screen" class="rounded-2xl w-2/3 mx-auto border border-white/15 shadow-2xl"><p class="text-xs italic text-white/65 mt-2">In-app browser? Long-press image to save to Photos.</p>`;
+  const l = a.querySelector('a');
+  l.href = url;
+  l.download = file;
+  l.onclick = () => SFX.chime();
+  a.querySelector('img').src = url;
+}
+
+/* ============================================================================
+   RM2 PAYMENT VERIFICATION MODAL
+   ============================================================================ */
+const qr = $('#qr');
+const noQr = () => {
+  qr.hidden = true;
+  $('#saveqr').hidden = true;
+  $('#noqr').hidden = false;
+  $('#verify').disabled = true;
+};
+qr.onerror = noQr;
+if (qr.complete && !qr.naturalWidth) noQr();
+
+let busy = false;
+$('#close').onclick = () => { SFX.tap(); $('#pay').close(); };
+$('#pay').addEventListener('cancel', e => { if (busy) e.preventDefault(); });
+$('#ref').oninput = e => e.target.value = e.target.value.replace(/\D/g, '');
+
+function refError(v) {
+  if (!/^\d{6}$/.test(v)) return 'Enter exactly 6 digits.';
+  const steps = [...v].slice(1).map((d, i) => (d - v[i] + 10) % 10);
+  if ([0, 1, 9].some(n => steps.every(s => s === n))) return 'That doesn’t look like a real Ref No. Check your receipt.';
+  if (JSON.parse(store.get('r_used') || '[]').includes(v)) return 'This Ref No. has already been used on this device.';
+  return '';
+}
+
+$('#verify').onclick = () => {
+  if (busy) return;
+  const v = $('#ref').value, err = $('#err'), b = $('#verify'), msg = refError(v);
+  err.textContent = msg;
+  if (msg) { SFX.error(); return; }
+
+  busy = true;
+  b.disabled = true;
+  $('#close').disabled = true;
+  SFX.tap();
+  b.textContent = 'Checking reference…';
+  setTimeout(() => { b.textContent = 'Checking format…'; SFX.tick(); }, 850);
+  setTimeout(() => { b.textContent = 'Confirmed — unlocking HD…'; SFX.tick(); }, 1700);
+  setTimeout(() => {
+    store.set('r_used', JSON.stringify([...JSON.parse(store.get('r_used') || '[]'), v]));
+    store.set('r_sig', S.res.sig);
+    S.unlocked = true;
+    busy = false;
+    b.disabled = false;
+    $('#close').disabled = false;
+    b.textContent = 'Unlock my wallpaper';
+    $('#ref').value = '';
+    $('#pay').close();
+    SFX.unlock();
+    draw();
+  }, 2500);
+};
+
+// Boot the app
 go(0);
 </script>
 </body>
